@@ -1,0 +1,67 @@
+﻿@model StudentManagementSystem.Models.Student
+
+@{
+    ViewBag.Title = "Add Student";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <!-- 🔵 HEADER -->
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-plus-circle"></i> Add Student
+            </h4>
+        </div>
+
+        <!-- 🧾 FORM -->
+        <div class="card-body">
+
+            @using (Html.BeginForm())
+            {
+                <!-- Name -->
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Enter name" })
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Enter email" })
+                </div>
+
+                <!-- Course -->
+                <div class="mb-3">
+                    <label class="form-label">Course</label>
+                    @Html.TextBoxFor(m => m.Course, new { @class = "form-control", placeholder = "Enter course" })
+                </div>
+
+                <!-- Marks -->
+                <div class="mb-3">
+                    <label class="form-label">Marks</label>
+                    @Html.TextBoxFor(m => m.Marks, new { @class = "form-control", type = "number", placeholder = "Enter marks" })
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex gap-2">
+
+                    <!-- 💾 SAVE -->
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Save
+                    </button>
+
+                    <!-- 🔙 CANCEL -->
+                    <a href="/Student/Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancel
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

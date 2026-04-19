@@ -1,0 +1,57 @@
+﻿@model StudentManagementSystem.Models.Student
+
+@{
+    ViewBag.Title = "Delete Student";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow border-danger">
+
+        <!-- 🔴 HEADER -->
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-exclamation-triangle"></i> Delete Student
+            </h4>
+        </div>
+
+        <!-- ⚠️ BODY -->
+        <div class="card-body">
+
+            <p class="fs-5">
+                Are you sure you want to delete
+                <strong>@Model.Name</strong>?
+            </p>
+
+            <!-- Student Info -->
+            <ul class="list-group mb-4">
+                <li class="list-group-item"><strong>Email:</strong> @Model.Email</li>
+                <li class="list-group-item"><strong>Course:</strong> @Model.Course</li>
+                <li class="list-group-item"><strong>Marks:</strong> @Model.Marks</li>
+            </ul>
+
+            <!-- BUTTONS -->
+            @using (Html.BeginForm("Delete", "Student", FormMethod.Post))
+            {
+                @Html.HiddenFor(m => m.Id)
+
+                <div class="d-flex gap-2">
+
+                    <!-- ❌ DELETE -->
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+
+                    <!-- 🔙 CANCEL -->
+                    <a href="/Student/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
